@@ -43,6 +43,7 @@ module At_flag : sig
     | AT_SYMLINK_FOLLOW
     | AT_SYMLINK_NOFOLLOW
     | AT_REMOVEDIR
+    | AT_EMPTY_PATH
   [@@deriving sexp_of]
 end
 
