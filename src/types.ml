@@ -88,6 +88,7 @@ module At_flag = struct
     | AT_SYMLINK_FOLLOW
     | AT_SYMLINK_NOFOLLOW
     | AT_REMOVEDIR
+    | AT_EMPTY_PATH
   [@@deriving sexp_of]
 end
 

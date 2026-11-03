@@ -1,5 +1,4 @@
 #include "common.h"
-#include <caml/version.h>
 #include <caml/threads.h>
 
 #if defined(_WIN32)
@@ -84,7 +83,8 @@ int shexp_at_flag_table[] = {
   AT_EACCESS,
   AT_SYMLINK_FOLLOW,
   AT_SYMLINK_NOFOLLOW,
-  AT_REMOVEDIR
+  AT_REMOVEDIR,
+  AT_EMPTY_PATH
 };
 
 int shexp_rename_flag_table[] = {
@@ -135,12 +135,7 @@ static int file_kind_table[] = {
   S_IFSOCK
 };
 
-#if OCAML_VERSION_MAJOR >= 5
 extern value caml_unix_cst_to_constr(int n, int * tbl, int size, int deflt);
-#else
-extern value cst_to_constr(int n, int * tbl, int size, int deflt);
-#define caml_unix_cst_to_constr cst_to_constr
-#endif
 
 static value alloc_stats(struct stat *buf)
 {
